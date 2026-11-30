@@ -321,7 +321,12 @@ final class ChainBuilder {
         _unwrapPostfix(expression, function, (target) {
           return _visitor.pieces.build(() {
             _visitor.pieces.add(target);
-            _visitor.pieces.visit(expression.typeArguments);
+            _visitor.pieces.visit(
+              expression.typeArguments,
+              spaceBefore:
+                  expression.typeArguments != null &&
+                  function.needsSpaceBeforeTypeArguments,
+            );
             _visitor.pieces.visit(expression.argumentList);
           });
         });

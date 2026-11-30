@@ -935,14 +935,24 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
 
   @override
   void visitFunctionExpressionInvocation(FunctionExpressionInvocation node) {
-    pieces.visit(node.function);
+    pieces.visit(
+      node.function,
+      spaceAfter:
+          node.typeArguments != null &&
+          node.function.needsSpaceBeforeTypeArguments,
+    );
     pieces.visit(node.typeArguments);
     pieces.visit(node.argumentList);
   }
 
   @override
   void visitFunctionReference(FunctionReference node) {
-    pieces.visit(node.function);
+    pieces.visit(
+      node.function,
+      spaceAfter:
+          node.typeArguments != null &&
+          node.function.needsSpaceBeforeTypeArguments,
+    );
     pieces.visit(node.typeArguments);
   }
 

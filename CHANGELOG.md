@@ -5,6 +5,9 @@
 * Don't remove the space between a nullable type and a cascade, as in
   `x is int? ..hashCode`. Removing it turned the cascade into a null-aware
   cascade (`?..`) and changed the meaning of the code (#1921).
+* Don't remove the space between a `<` operator symbol and type arguments, as
+  in `#< <int>(1)`. Removing it turned `#<` into the `<<` operator symbol
+  `#<<` and produced code that no longer compiles (#1916).
 
 ### Internal changes
 

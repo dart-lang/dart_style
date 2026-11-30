@@ -393,6 +393,15 @@ extension ExpressionExtensions on Expression {
 
     return false;
   }
+
+  /// Whether this expression needs a space before a type argument list that
+  /// directly follows it.
+  ///
+  /// This is true when the expression ends in a `<` token, which can only be
+  /// a `<` operator symbol, as in `#< <int>(1)`. Without the space, the `<`
+  /// and the type argument list's `<` would be read as the `<<` operator
+  /// symbol `#<<`, and the formatted code would no longer compile.
+  bool get needsSpaceBeforeTypeArguments => endToken.type == TokenType.LT;
 }
 
 extension CascadeExpressionExtensions on CascadeExpression {

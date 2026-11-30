@@ -48,6 +48,18 @@ var x = #foo;
 var y=#foo.bar.baz;
 <<< 3.6
 var y = #foo.bar.baz;
+>>> keep the space between a `<` operator symbol and type arguments (#1916)
+var x = #<  <int>(1);
+<<< 3.6
+var x = #< <int>(1);
+>>> keep the space between a `<` operator symbol and type arguments in a chain
+var x = #<  <int>(1).toString();
+<<< 3.6
+var x = #< <int>(1).toString();
+>>> keep the space between a `<` operator symbol and a type argument tear-off
+var x = #<  <int>;
+<<< 3.6
+var x = #< <int>;
 >>> long string literal
 throw new FormatException("This is a long exception message.");
 <<< 3.6

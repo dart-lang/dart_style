@@ -1564,6 +1564,10 @@ final class SourceVisitor extends ThrowingAstVisitor {
     builder.nestExpression();
 
     visit(node.function);
+    if (node.typeArguments != null &&
+        node.function.needsSpaceBeforeTypeArguments) {
+      space();
+    }
     visit(node.typeArguments);
     visitArgumentList(node.argumentList, nestExpression: false);
 
@@ -1574,6 +1578,10 @@ final class SourceVisitor extends ThrowingAstVisitor {
   @override
   void visitFunctionReference(FunctionReference node) {
     visit(node.function);
+    if (node.typeArguments != null &&
+        node.function.needsSpaceBeforeTypeArguments) {
+      space();
+    }
     visit(node.typeArguments);
   }
 

@@ -33,6 +33,23 @@ this;
 #longComponent.anotherLongComponent.third;
 <<< 3.7
 #longComponent.anotherLongComponent.third;
+>>> Keep the space between a `<` operator symbol and type arguments.
+### Without the space, `#<<` is the `<<` operator symbol (#1916).
+#<  <int>(1);
+<<< 3.7
+#< <int>(1);
+>>> Keep the space between a `<` operator symbol and a type argument tear-off.
+#<  <int>;
+<<< 3.7
+#< <int>;
+>>> Keep the space between a `<` operator symbol and type arguments in a chain.
+#<  <int>(1).toString();
+<<< 3.7
+#< <int>(1).toString();
+>>> Remove the space between other operator symbols and type arguments.
+#>  <int>(1);
+<<< 3.7
+#><int>(1);
 >>> Yield.
 Stream<String> i(String n) async* {
   yield   i   ;
