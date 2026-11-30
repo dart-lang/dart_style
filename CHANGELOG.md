@@ -10,6 +10,10 @@
 * Don't remove the space between a `<` operator symbol and type arguments, as
   in `#< <int>(1)`. Removing it turned `#<` into the `<<` operator symbol
   `#<<` and produced code that no longer compiles (#1916).
+* Don't move the `;` into a line comment before it when a local variable
+  declaration has metadata, as in `@meta var x = 1 // c` followed by `;` on
+  the next line. The comment swallowed the semicolon and the formatted code
+  no longer compiled (#1920).
 
 ### Internal changes
 

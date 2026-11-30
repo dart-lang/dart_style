@@ -1620,18 +1620,13 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
 
   @override
   void visitPatternVariableDeclaration(PatternVariableDeclaration node) {
-    pieces.withMetadata(
-      node.metadata,
+    _writePatternVariableDeclaration(
+      node,
       // If the variable is part of a for loop, it looks weird to force the
       // metadata to split since it's in a sort of expression-ish location:
       //
       //     for (@meta var (x, y) in pairs) ...
       inlineMetadata: _parentContext == .forLoopVariable,
-      () {
-        pieces.token(node.keyword);
-        pieces.space();
-        writeAssignment(node.pattern, node.equals, node.expression);
-      },
     );
   }
 
@@ -1639,8 +1634,29 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
   void visitPatternVariableDeclarationStatement(
     PatternVariableDeclarationStatement node,
   ) {
-    pieces.visit(node.declaration);
-    pieces.token(node.semicolon);
+    _writePatternVariableDeclaration(
+      node.declaration,
+      semicolon: node.semicolon,
+    );
+  }
+
+  /// Writes [node], followed by [semicolon] if given.
+  ///
+  /// The semicolon is written inside the piece built for any metadata so that
+  /// a line comment before it still forces a newline. Otherwise, the comment
+  /// would end the separately formatted metadata piece and the semicolon
+  /// would end up inside it, as in `var x = 1 //;`.
+  void _writePatternVariableDeclaration(
+    PatternVariableDeclaration node, {
+    bool inlineMetadata = false,
+    Token? semicolon,
+  }) {
+    pieces.withMetadata(node.metadata, inlineMetadata: inlineMetadata, () {
+      pieces.token(node.keyword);
+      pieces.space();
+      writeAssignment(node.pattern, node.equals, node.expression);
+      pieces.token(semicolon);
+    });
   }
 
   @override
@@ -2158,81 +2174,94 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
 
   @override
   void visitVariableDeclarationList(VariableDeclarationList node) {
-    pieces.withMetadata(
-      node.metadata,
+    _writeVariableDeclarationList(
+      node,
       // If the variable is part of a for loop, it looks weird to force the
       // metadata to split since it's in a sort of expression-ish location:
       //
       //     for (@meta var x in list) ...
       inlineMetadata: _parentContext == .forLoopVariable,
-      () {
-        var header = pieces.build(() {
-          pieces.modifier(node.lateKeyword);
-          pieces.modifier(node.keyword);
-          pieces.visit(node.type);
-        });
-
-        var variables = <Piece>[];
-
-        for (var variable in node.variables) {
-          if ((variable.equals, variable.initializer) case (
-            var equals?,
-            var initializer?,
-          )) {
-            if (style.is3Dot7) {
-              var variablePiece = tokenPiece(variable.name);
-
-              var equalsPiece = pieces.build(() {
-                pieces.space();
-                pieces.token(equals);
-              });
-
-              var initializerPiece = nodePiece(
-                initializer,
-                commaAfter: true,
-                context: NodeContext.assignment,
-              );
-
-              variables.add(
-                AssignPiece3Dot7(
-                  left: variablePiece,
-                  equalsPiece,
-                  initializerPiece,
-                  canBlockSplitRight: initializer.canBlockSplit,
-                ),
-              );
-            } else {
-              var variablePiece = pieces.build(() {
-                pieces.token(variable.name);
-                pieces.space();
-                pieces.token(equals);
-              });
-
-              var initializerPiece = nodePiece(initializer, commaAfter: true);
-
-              variables.add(AssignPiece(variablePiece, initializerPiece));
-            }
-          } else {
-            variables.add(tokenPiece(variable.name, commaAfter: true));
-          }
-        }
-
-        pieces.add(
-          VariablePiece(
-            header,
-            variables,
-            hasType: node.type != null,
-            is3Dot7: style.is3Dot7,
-          ),
-        );
-      },
     );
+  }
+
+  /// Writes [node], followed by [semicolon] if given.
+  ///
+  /// The semicolon is written inside the piece built for any metadata so that
+  /// a line comment before it still forces a newline. Otherwise, the comment
+  /// would end the separately formatted metadata piece and the semicolon
+  /// would end up inside it, as in `var x = 1 //;`.
+  void _writeVariableDeclarationList(
+    VariableDeclarationList node, {
+    bool inlineMetadata = false,
+    Token? semicolon,
+  }) {
+    pieces.withMetadata(node.metadata, inlineMetadata: inlineMetadata, () {
+      var header = pieces.build(() {
+        pieces.modifier(node.lateKeyword);
+        pieces.modifier(node.keyword);
+        pieces.visit(node.type);
+      });
+
+      var variables = <Piece>[];
+
+      for (var variable in node.variables) {
+        if ((variable.equals, variable.initializer) case (
+          var equals?,
+          var initializer?,
+        )) {
+          if (style.is3Dot7) {
+            var variablePiece = tokenPiece(variable.name);
+
+            var equalsPiece = pieces.build(() {
+              pieces.space();
+              pieces.token(equals);
+            });
+
+            var initializerPiece = nodePiece(
+              initializer,
+              commaAfter: true,
+              context: NodeContext.assignment,
+            );
+
+            variables.add(
+              AssignPiece3Dot7(
+                left: variablePiece,
+                equalsPiece,
+                initializerPiece,
+                canBlockSplitRight: initializer.canBlockSplit,
+              ),
+            );
+          } else {
+            var variablePiece = pieces.build(() {
+              pieces.token(variable.name);
+              pieces.space();
+              pieces.token(equals);
+            });
+
+            var initializerPiece = nodePiece(initializer, commaAfter: true);
+
+            variables.add(AssignPiece(variablePiece, initializerPiece));
+          }
+        } else {
+          variables.add(tokenPiece(variable.name, commaAfter: true));
+        }
+      }
+
+      pieces.add(
+        VariablePiece(
+          header,
+          variables,
+          hasType: node.type != null,
+          is3Dot7: style.is3Dot7,
+        ),
+      );
+      pieces.token(semicolon);
+    });
   }
 
   @override
   void visitVariableDeclarationStatement(VariableDeclarationStatement node) {
-    pieces.visit(node.variables);
-    pieces.token(node.semicolon);
+    _writeVariableDeclarationList(node.variables, semicolon: node.semicolon);
   }
 
   @override
