@@ -15,6 +15,6 @@ jobs:
     if: ${{ github.repository_owner == 'dart-lang' }}
     permissions:
       id-token: write
-    uses: dart-lang/setup-dart/.github/workflows/publish.yml@a1d8526c926344e01ba48a7368788c05ac98cb29 # main
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@75fe09cf00dea27718646f7e3c90c59f5730be67 # main
     with:
       use-flutter: false
