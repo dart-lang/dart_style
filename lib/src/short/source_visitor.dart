@@ -1564,10 +1564,6 @@ final class SourceVisitor extends ThrowingAstVisitor {
     builder.nestExpression();
 
     visit(node.function);
-    if (node.typeArguments != null &&
-        node.function.needsSpaceBeforeTypeArguments) {
-      space();
-    }
     visit(node.typeArguments);
     visitArgumentList(node.argumentList, nestExpression: false);
 
@@ -1578,10 +1574,6 @@ final class SourceVisitor extends ThrowingAstVisitor {
   @override
   void visitFunctionReference(FunctionReference node) {
     visit(node.function);
-    if (node.typeArguments != null &&
-        node.function.needsSpaceBeforeTypeArguments) {
-      space();
-    }
     visit(node.typeArguments);
   }
 
@@ -2935,6 +2927,13 @@ final class SourceVisitor extends ThrowingAstVisitor {
         token(component.previous);
       }
       token(component);
+    }
+
+    // Keep the space in `#< <int>(1)`: without it, `#<<` is a different
+    // operator symbol (#1916).
+    if (components.last.lexeme == '<' &&
+        components.last.next?.type == TokenType.LT) {
+      space();
     }
   }
 

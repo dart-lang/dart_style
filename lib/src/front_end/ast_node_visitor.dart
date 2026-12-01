@@ -935,24 +935,14 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
 
   @override
   void visitFunctionExpressionInvocation(FunctionExpressionInvocation node) {
-    pieces.visit(
-      node.function,
-      spaceAfter:
-          node.typeArguments != null &&
-          node.function.needsSpaceBeforeTypeArguments,
-    );
+    pieces.visit(node.function);
     pieces.visit(node.typeArguments);
     pieces.visit(node.argumentList);
   }
 
   @override
   void visitFunctionReference(FunctionReference node) {
-    pieces.visit(
-      node.function,
-      spaceAfter:
-          node.typeArguments != null &&
-          node.function.needsSpaceBeforeTypeArguments,
-    );
+    pieces.visit(node.function);
     pieces.visit(node.typeArguments);
   }
 
@@ -2095,6 +2085,13 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
       }
 
       pieces.token(component);
+    }
+
+    // Keep the space in `#< <int>(1)`: without it, `#<<` is a different
+    // operator symbol (#1916).
+    if (components.last.lexeme == '<' &&
+        components.last.next?.type == TokenType.LT) {
+      pieces.space();
     }
   }
 
