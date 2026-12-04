@@ -2104,6 +2104,13 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
 
       pieces.token(component);
     }
+
+    // Keep the space in `#< <int>(1)`: without it, `#<<` is a different
+    // operator symbol (#1916).
+    if (components.last.lexeme == '<' &&
+        components.last.next?.type == TokenType.LT) {
+      pieces.space();
+    }
   }
 
   @override
