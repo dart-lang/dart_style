@@ -72,6 +72,9 @@ final class Chunk extends Selection {
   bool get flushLeft => _flushLeft;
   bool _flushLeft;
 
+  /// The original line ending preceding this chunk inside a multiline string.
+  String? literalLineEnding;
+
   /// Whether this chunk should prepend an extra space if it does not split.
   ///
   /// This is `true`, for example, in a chunk following a ",".

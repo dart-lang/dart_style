@@ -4032,7 +4032,8 @@ final class SourceVisitor extends ThrowingAstVisitor {
     // comments are written first.
     writePrecedingCommentsAndNewlines(string);
 
-    var lines = string.lexeme.split(_lineTerminatorRE);
+    var lexeme = string.lexeme;
+    var lines = lexeme.split(_lineTerminatorRE);
     var offset = string.offset;
     var firstLine = lines.first;
     if (lines.length > 1) {
@@ -4046,9 +4047,13 @@ final class SourceVisitor extends ThrowingAstVisitor {
 
     for (var i = 1; i < lines.length; i++) {
       var line = lines[i];
+      var ending = _lineTerminatorRE.matchAsPrefix(
+        lexeme,
+        offset - string.offset,
+      )![0]!;
       builder.writeNewline(flushLeft: true, nest: true);
-      offset++;
-      _writeText(line, string, offset: offset, mergeEmptySplits: false);
+      offset += ending.length;
+      _writeText(line, string, offset: offset, literalLineEnding: ending);
       offset += line.length;
     }
   }
@@ -4331,11 +4336,11 @@ final class SourceVisitor extends ThrowingAstVisitor {
     String text,
     Token token, {
     int? offset,
-    bool mergeEmptySplits = true,
+    String? literalLineEnding,
   }) {
     offset ??= token.offset;
 
-    builder.write(text, mergeEmptySplits: mergeEmptySplits);
+    builder.write(text, literalLineEnding: literalLineEnding);
 
     // If this text contains either of the selection endpoints, mark them in
     // the chunk.

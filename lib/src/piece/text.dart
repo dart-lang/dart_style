@@ -17,9 +17,8 @@ sealed class TextPiece extends Piece {
   ///
   /// Most [TextPieces] will contain only a single line, but a piece for a
   /// multi-line string or comment will have multiple lines. These are stored
-  /// as separate lines instead of a single multi-line Dart String so that
-  /// line endings are normalized and so that column calculation during line
-  /// splitting calculates each line in the piece separately.
+  /// as separate lines so that line splitting can calculate the width of
+  /// each line independently.
   final List<String> _lines = [''];
 
   /// Whether the code in this piece is considered to be "soft" code.
@@ -64,6 +63,14 @@ sealed class TextPiece extends Piece {
 
     if (multiline) {
       var lines = text.split(_lineTerminatorPattern);
+
+      // Normalize comment line endings, but preserve the exact separators
+      // between the lines of a string literal, including a lone CR.
+      if (this case CodePiece piece when lines.length > 1) {
+        piece._lineEndings = [
+          for (var match in _lineTerminatorPattern.allMatches(text)) match[0]!,
+        ];
+      }
 
       // Append the first line to the end of the previous line, if any.
       if (_lines.last.isEmpty) {
@@ -116,7 +123,11 @@ sealed class TextPiece extends Piece {
     if (_lines.length > 1) writer.setShapeMode(ShapeMode.afterHeadline);
 
     for (var i = 1; i < _lines.length; i++) {
-      writer.newline(flushLeft: true);
+      if (this case CodePiece(_lineEndings: var endings?)) {
+        writer.writeLiteralNewline(endings[i - 1]);
+      } else {
+        writer.newline(flushLeft: true);
+      }
       writer.write(_lines[i], soft: soft);
     }
   }
@@ -148,6 +159,9 @@ sealed class TextPiece extends Piece {
 /// [TextPiece] for non-comment source code that may have comments attached to
 /// it.
 final class CodePiece extends TextPiece {
+  /// Original line endings for a multiline string token.
+  List<String>? _lineEndings;
+
   /// Pieces for any comments that appear immediately before this code.
   final List<Piece> _leadingComments;
 

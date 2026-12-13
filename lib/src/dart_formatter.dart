@@ -56,7 +56,9 @@ final class DartFormatter {
   /// Note that a `// @dart=` comment inside the code overrides this.
   final Version languageVersion;
 
-  /// The string that newlines should use.
+  /// The string to use for newlines inserted by the formatter.
+  ///
+  /// Line endings inside multiline string literals are preserved.
   ///
   /// If not explicitly provided, this is inferred from the source text. If the
   /// first newline is `\r\n` (Windows), it will use that. Otherwise, it uses
@@ -90,8 +92,8 @@ final class DartFormatter {
 
   /// Creates a new formatter for Dart code at [languageVersion].
   ///
-  /// If [_lineEnding] is given, that will be used for any newlines in the
-  /// output. Otherwise, the line separator is inferred from the first line
+  /// If [_lineEnding] is given, it is used for newlines inserted by the
+  /// formatter. Otherwise, the line separator is inferred from the first line
   /// ending in the source code on each format.
   ///
   /// If [indent] is given, that many levels of indentation will be prefixed
