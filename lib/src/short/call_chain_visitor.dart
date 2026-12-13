@@ -449,7 +449,7 @@ sealed class _Selector {
         visitor._visitor.finishIndexExpression(postfix);
       } else if (postfix is PostfixExpression) {
         assert(postfix.operator.type == TokenType.BANG);
-        visitor._visitor.token(postfix.operator);
+        visitor._visitor.token(postfix.operatorToWrite);
       } else {
         // Unexpected type.
         assert(false);

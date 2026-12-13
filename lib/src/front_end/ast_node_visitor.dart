@@ -1645,7 +1645,7 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
 
   @override
   void visitPostfixExpression(PostfixExpression node) {
-    writePostfix(node.operand, node.operator);
+    writePostfix(node.operand, node.operatorToWrite);
   }
 
   @override

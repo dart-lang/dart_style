@@ -2350,7 +2350,7 @@ final class SourceVisitor extends ThrowingAstVisitor {
   @override
   void visitPostfixExpression(PostfixExpression node) {
     visit(node.operand);
-    token(node.operator);
+    token(node.operatorToWrite);
   }
 
   @override
