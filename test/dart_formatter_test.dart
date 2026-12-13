@@ -258,6 +258,20 @@ void _runTests({required bool isTall}) {
       expectFormatStatement(formatter, code, code);
     });
 
+    test('preserves a lone carriage return inside a multiline string', () {
+      const code = 'var s = """a\rb""";\n';
+      expectFormatUnit(makeFormatter(), code, code);
+    });
+
+    test('keeps literal line endings independent of the file', () {
+      const literal = '"""a\nb\r\n\nc"""';
+      expectFormatUnit(
+        makeFormatter(),
+        'var a=1;\r\nvar s=$literal;\n',
+        'var a = 1;\r\nvar s = $literal;\r\n',
+      );
+    });
+
     test('DartFormat.lineEnding getter is not mutated by inferred ending', () {
       var formatter = makeFormatter();
       expect(formatter.lineEnding, isNull);
