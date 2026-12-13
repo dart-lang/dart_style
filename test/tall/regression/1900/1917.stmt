@@ -1,0 +1,8 @@
+>>> Repeated null assertions before a generic invocation.
+print( -a!!<int>(1) );
+<<< 3.7
+print(-a!!<int>(1));
+>>> Repeated null assertions in a call chain.
+print( -a!!<int>(1).abs() );
+<<< 3.7
+print(-a!!<int>(1).abs());

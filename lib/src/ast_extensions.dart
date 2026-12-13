@@ -395,6 +395,15 @@ extension ExpressionExtensions on Expression {
   }
 }
 
+extension PostfixExpressionExtensions on PostfixExpression {
+  /// The operator to write after the operand, if it hasn't been written yet.
+  ///
+  /// In `-a!!<int>(1)`, the parser uses the last `!` both inside the prefix
+  /// expression and as a postfix operator on it (dart-lang/sdk#64828).
+  Token? get operatorToWrite =>
+      identical(operator, operand.endToken) ? null : operator;
+}
+
 extension CascadeExpressionExtensions on CascadeExpression {
   /// Whether a cascade should be allowed to be inline with the target as
   /// opposed to moving the sections to the next line.
