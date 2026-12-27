@@ -12,7 +12,7 @@
   `#<<` and produced code that no longer compiles (#1916).
 * Don't write extra spaces before the label when the body of an `if`, `for`,
   `while`, or `do` statement is a labeled statement. Split before the label in
-  all of those except `do` (#1641).
+  all of those except `do` (#1641, #1863).
 
 ### Internal changes
 
