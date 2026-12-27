@@ -24,3 +24,14 @@ do {
 do something(i); while (condition);
 <<< 3.7
 do something(i); while (condition);
+>>> Labeled body.
+{
+  do label: {body;} while (condition);
+}
+<<< 3.7
+{
+  do label:
+  {
+    body;
+  } while (condition);
+}

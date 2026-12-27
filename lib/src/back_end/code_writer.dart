@@ -149,6 +149,7 @@ final class CodeWriter {
   /// [FormattingStyle.useSoftOverflow] for more details.
   void write(String text, {bool soft = false}) {
     _flushWhitespace();
+    _pendingIndent = 0;
     _code.write(text);
     _column += text.length;
 

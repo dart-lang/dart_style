@@ -41,3 +41,32 @@ while (true) {body;} // comment
 while (true) {
   body;
 } // comment
+>>> Line comment after `)` before label.
+while (true) // comment
+label: {body;}
+<<< 3.7
+while (true) // comment
+  label:
+  {
+    body;
+  }
+>>> Line comment after label.
+while (true) label: // comment
+{body;}
+<<< 3.7
+while (true)
+  label: // comment
+  {
+    body;
+  }
+>>> Line comment on its own line after label.
+while (true) label:
+// comment
+{body;}
+<<< 3.7
+while (true)
+  label:
+  // comment
+  {
+    body;
+  }

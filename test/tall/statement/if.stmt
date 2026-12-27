@@ -167,3 +167,35 @@ else if (c)
   print(2);
 else
   print(3);
+>>> Labeled then.
+if (condition) label: {body;}
+<<< 3.7
+if (condition)
+  label:
+  {
+    body;
+  }
+>>> Labeled unbraced then.
+if (condition) label: body;
+<<< 3.7
+if (condition)
+  label:
+  body;
+>>> Labeled chained if-else.
+if (a) b: {c;} else if (d) e: {f;} else g: {h;}
+<<< 3.7
+if (a)
+  b:
+  {
+    c;
+  }
+else if (d)
+  e:
+  {
+    f;
+  }
+else
+  g:
+  {
+    h;
+  }

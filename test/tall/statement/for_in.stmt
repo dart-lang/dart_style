@@ -149,3 +149,23 @@ for (var [i]
         longExpression) {
   ;
 }
+>>> Labeled body.
+for (var x in y) label: {body;}
+<<< 3.7
+for (var x in y)
+  label:
+  {
+    body;
+  }
+>>> Await for with labeled body.
+foo() async {
+  await for (x in y) label: {body;}
+}
+<<< 3.7
+foo() async {
+  await for (x in y)
+    label:
+    {
+      body;
+    }
+}
