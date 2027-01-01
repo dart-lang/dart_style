@@ -343,7 +343,7 @@ final class ChainBuilder {
         _unwrapPostfix(expression, expression.operand, (target) {
           return _visitor.pieces.build(() {
             _visitor.pieces.add(target);
-            _visitor.pieces.token(expression.operator);
+            _visitor.pieces.token(expression.operatorToWrite);
           });
         });
 
