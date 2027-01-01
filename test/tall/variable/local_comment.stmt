@@ -50,3 +50,35 @@ var variable =
 var variable = value; // comment
 <<< 3.7
 var variable = value; // comment
+>>> Line comment after value with metadata.
+@meta
+var variable = value // comment
+;
+<<< 3.7
+@meta
+var variable =
+    value // comment
+    ;
+>>> Line comment after last of multiple variables with metadata.
+@meta
+var a = 1, b = 2 // comment
+;
+<<< 3.7
+@meta
+var a = 1,
+    b =
+        2 // comment
+        ;
+>>> Line comment after pattern variable initializer with metadata.
+@meta
+var (a, b) = (1, 2) // comment
+;
+<<< 3.7
+@meta
+var (a, b) = (1, 2) // comment
+;
+<<< 3.8
+@meta
+var (a, b) =
+    (1, 2) // comment
+    ;
