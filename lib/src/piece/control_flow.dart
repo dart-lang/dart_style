@@ -54,6 +54,17 @@ final class ControlFlowPiece extends Piece {
   }
 
   @override
+  State? fixedStateForPageWidth(int pageWidth) {
+    for (var section in _sections) {
+      if (!section.isBlock && section.statement.containsHardNewline) {
+        return State.split;
+      }
+    }
+
+    return null;
+  }
+
+  @override
   void format(CodeWriter writer, State state) {
     for (var i = 0; i < _sections.length; i++) {
       var section = _sections[i];

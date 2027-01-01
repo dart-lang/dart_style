@@ -69,3 +69,11 @@ for (
 ) {
   ;
 }
+>>> Labeled body.
+for (;;) label: {body;}
+<<< 3.7
+for (;;)
+  label:
+  {
+    body;
+  }

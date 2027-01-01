@@ -58,3 +58,37 @@ while (condition) veryLongExpression + anotherLongExpression;
 while (condition)
   veryLongExpression +
       anotherLongExpression;
+>>> Labeled body.
+while (condition) label: {body;}
+<<< 3.7
+while (condition)
+  label:
+  {
+    body;
+  }
+>>> Labeled unbraced body.
+while (condition) label: body;
+<<< 3.7
+while (condition)
+  label:
+  body;
+>>> Multiple labels on body.
+while (condition) a: b: {body;}
+<<< 3.7
+while (condition)
+  a:
+  b:
+  {
+    body;
+  }
+>>> Labeled body in nested unbraced control flow.
+while (a) if (b) c: for (;;) d: {body;}
+<<< 3.7
+while (a)
+  if (b)
+    c:
+    for (;;)
+      d:
+      {
+        body;
+      }

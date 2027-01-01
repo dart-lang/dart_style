@@ -10,6 +10,9 @@
 * Don't remove the space between a `<` operator symbol and type arguments, as
   in `#< <int>(1)`. Removing it turned `#<` into the `<<` operator symbol
   `#<<` and produced code that no longer compiles (#1916).
+* Don't write extra spaces before the label when the body of an `if`, `for`,
+  `while`, or `do` statement is a labeled statement. Split before the label in
+  all of those except `do` (#1641, #1863).
 
 ### Internal changes
 
