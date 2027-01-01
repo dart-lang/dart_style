@@ -10,6 +10,8 @@
 * Don't remove the space between a `<` operator symbol and type arguments, as
   in `#< <int>(1)`. Removing it turned `#<` into the `<<` operator symbol
   `#<<` and produced code that no longer compiles (#1916).
+* Preserve the space before a double literal like `.5` in null-aware
+  collection elements, as in `[? .5]` (#1918).
 
 ### Internal changes
 
