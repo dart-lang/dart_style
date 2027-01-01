@@ -106,12 +106,10 @@ var x = '''
 >>> Works with any line break - U+000D
 var x = '''×20×0d×20''';
 <<< 3.6
-var x = '''
-×20''';
+var x = '''×0d×20''';
 >>> Works with any line break - U+000D U+000A
 // First linebreak is not \r\n.
 var x = '''×20×0d×0az×20''';
 <<< 3.6
 // First linebreak is not \r\n.
-var x = '''
-z×20''';
+var x = '''×0d×0az×20''';

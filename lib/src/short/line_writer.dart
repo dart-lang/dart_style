@@ -173,7 +173,7 @@ final class LineWriter {
         // writing the block. If it's the top level output, then it shouldn't
         // have an extra leading newline.
         if (_buffer.isNotEmpty) {
-          _buffer.write(_lineEnding);
+          _buffer.write(chunk.literalLineEnding ?? _lineEnding);
           if (chunk.isDouble) _buffer.write(_lineEnding);
         }
 

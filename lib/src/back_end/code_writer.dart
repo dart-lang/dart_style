@@ -306,6 +306,15 @@ final class CodeWriter {
     );
   }
 
+  /// Ends a line inside a string literal without normalizing its terminator.
+  void writeLiteralNewline(String terminator) {
+    _applyNewlineToShape(_pieceFormats.last);
+    _finishLine();
+    _column = 0;
+    _softCharacters = 0;
+    _code.write(terminator);
+  }
+
   /// Queues [whitespace] to be written to the output.
   ///
   /// If any non-whitespace is written after this call, then this whitespace
